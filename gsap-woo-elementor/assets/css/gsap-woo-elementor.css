@@ -1,0 +1,564 @@
+/**
+ * GSAP & ScrollTrigger for WooCommerce & Elementor
+ * Frontend & Elementor Editor Safeguards + Horizontal Grid Layout Helpers
+ */
+
+/* Never hide or transform elements inside Elementor's live editor (except GSAP widgets & 3D Room frames) */
+body.elementor-editor-active [data-gsap-anim]:not(.gsap-woo-u-room):not(.gsap-woo-u-stage):not(.gsap-woo-widget-wrap),
+body.elementor-editor-active .woocommerce ul.products:not(.gsap-woo-u-stage) li.product:not(.gsap-woo-card),
+body.elementor-editor-active .elementor-widget-woocommerce-products .product:not(.rg3d-frame):not(.gsap-woo-u-frame):not(.gsap-woo-card),
+body.elementor-editor-active .elementor-loop-container:not(.gsap-woo-u-stage) .e-loop-item:not(.gsap-woo-card) {
+	opacity: 1 !important;
+	transform: none !important;
+	visibility: visible !important;
+}
+
+/* Prevent horizontal page scrollbars while preserving position: sticky */
+.gsap-woo-grid-clip {
+	overflow-x: clip !important;
+	overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+	.gsap-woo-grid-clip {
+		overflow-x: clip !important;
+	}
+}
+
+/* Horizontal Wheel Strip Mode */
+.gsap-woo-strip-viewport {
+	width: 100% !important;
+	overflow: hidden !important;
+	position: relative;
+}
+
+.gsap-woo-strip-track {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 20px !important;
+	width: max-content !important;
+	align-items: stretch !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove classic WooCommerce clearfix pseudo-elements inside flex strip */
+.gsap-woo-strip-track::before,
+.gsap-woo-strip-track::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-strip-track > .product,
+.gsap-woo-strip-track > .e-loop-item,
+.gsap-woo-strip-track > .wc-block-grid__product,
+.gsap-woo-strip-track > .gsap-woo-card {
+	width: 280px !important;
+	max-width: 78vw !important;
+	min-width: 220px !important;
+	flex: 0 0 auto !important;
+	margin: 0 !important;
+	float: none !important;
+	clear: none !important;
+}
+
+/* 5-Panel Split Canvas Mode */
+.gsap-woo-5panel-grid {
+	display: grid !important;
+	grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+	gap: 10px !important;
+	padding: 36px 0 !important;
+	align-items: stretch !important;
+}
+
+.gsap-woo-5panel-grid::before,
+.gsap-woo-5panel-grid::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-5panel-grid > .product,
+.gsap-woo-5panel-grid > .e-loop-item,
+.gsap-woo-5panel-grid > .wc-block-grid__product,
+.gsap-woo-5panel-grid > .gsap-woo-card {
+	width: 100% !important;
+	margin: 0 !important;
+	float: none !important;
+	clear: none !important;
+	will-change: transform;
+}
+
+/* Polyptych (3D Hinged Multi-Panel Gallery) Mode */
+.gsap-woo-polyptych-grid {
+	display: grid !important;
+	grid-template-columns: repeat(var(--gsap-poly-cols, 5), minmax(0, 1fr)) !important;
+	gap: 18px !important;
+	padding: 44px 0 !important;
+	perspective: 1200px !important;
+	transform-style: preserve-3d !important;
+	align-items: stretch !important;
+}
+
+.gsap-woo-polyptych-grid::before,
+.gsap-woo-polyptych-grid::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-polyptych-grid > .product,
+.gsap-woo-polyptych-grid > .e-loop-item,
+.gsap-woo-polyptych-grid > .wc-block-grid__product,
+.gsap-woo-polyptych-grid > .gsap-woo-card {
+	width: 100% !important;
+	margin: 0 !important;
+	float: none !important;
+	clear: none !important;
+	backface-visibility: hidden;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+@media (max-width: 959px) {
+	.gsap-woo-5panel-grid,
+	.gsap-woo-polyptych-grid,
+	.gsap-woo-symmetrical-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 14px !important;
+	}
+}
+
+@media (max-width: 599px) {
+	.gsap-woo-5panel-grid,
+	.gsap-woo-polyptych-grid,
+	.gsap-woo-symmetrical-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Wrap-Around Gallery Layout */
+.gsap-woo-wrap-viewport {
+	width: 100% !important;
+	overflow: hidden !important;
+	perspective: 1150px !important;
+	transform-style: preserve-3d !important;
+	padding: 36px 0 !important;
+	position: relative;
+}
+
+.gsap-woo-wrap-track {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 22px !important;
+	width: max-content !important;
+	transform-style: preserve-3d !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.gsap-woo-wrap-track::before,
+.gsap-woo-wrap-track::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-wrap-track > .product,
+.gsap-woo-wrap-track > .e-loop-item,
+.gsap-woo-wrap-track > .wc-block-grid__product,
+.gsap-woo-wrap-track > .gsap-woo-card {
+	width: 260px !important;
+	max-width: 74vw !important;
+	min-width: 200px !important;
+	flex: 0 0 auto !important;
+	margin: 0 !important;
+	float: none !important;
+	clear: none !important;
+	backface-visibility: hidden;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+/* Symmetrical Room Arrangement */
+.gsap-woo-symmetrical-grid {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	gap: 22px !important;
+	padding: 40px 0 !important;
+	perspective: 1200px !important;
+	transform-style: preserve-3d !important;
+	align-items: stretch !important;
+}
+
+.gsap-woo-symmetrical-grid::before,
+.gsap-woo-symmetrical-grid::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-symmetrical-grid > .product,
+.gsap-woo-symmetrical-grid > .e-loop-item,
+.gsap-woo-symmetrical-grid > .wc-block-grid__product,
+.gsap-woo-symmetrical-grid > .gsap-woo-card {
+	width: 100% !important;
+	margin: 0 !important;
+	float: none !important;
+	clear: none !important;
+	backface-visibility: hidden;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+/* U-Shaped Gallery Layout — Minimalist 3-Wall 3D Virtual Room */
+.gsap-woo-u-room {
+	position: relative !important;
+	width: 100% !important;
+	height: 580px !important;
+	min-height: 360px;
+	overflow: hidden !important;
+	border-radius: 14px;
+	background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 65%, #e2e8f0 100%);
+	perspective: var(--gsap-u-perspective, 1000px) !important;
+	transform-style: preserve-3d !important;
+	touch-action: pan-y;
+	user-select: none;
+}
+
+.gsap-woo-u-room::before,
+.gsap-woo-u-room::after {
+	display: none !important;
+	content: none !important;
+}
+
+/* Architectural 3-Wall Shell matching 1-point perspective sketch */
+.gsap-woo-u-architecture {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	transform-style: preserve-3d;
+}
+
+.gsap-woo-u-wall {
+	position: absolute;
+	top: 13%;
+	bottom: 14%;
+	transform-style: preserve-3d;
+}
+
+.gsap-woo-u-wall--center {
+	left: 24%;
+	right: 24%;
+	background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+	border: 1.5px solid rgba(17, 24, 39, 0.22);
+	box-shadow: inset 0 0 40px rgba(15, 23, 42, 0.03);
+}
+
+.gsap-woo-u-wall--left {
+	right: 76%;
+	width: 44%;
+	transform-origin: right center;
+	transform: rotateY(var(--gsap-u-left-wall-rot, 58deg));
+	background: linear-gradient(90deg, #e7ecf3 0%, #f6f8fb 100%);
+	border-top: 1.5px solid rgba(17, 24, 39, 0.22);
+	border-bottom: 1.5px solid rgba(17, 24, 39, 0.22);
+}
+
+.gsap-woo-u-wall--right {
+	left: 76%;
+	width: 44%;
+	transform-origin: left center;
+	transform: rotateY(var(--gsap-u-right-wall-rot, -58deg));
+	background: linear-gradient(270deg, #e7ecf3 0%, #f6f8fb 100%);
+	border-top: 1.5px solid rgba(17, 24, 39, 0.22);
+	border-bottom: 1.5px solid rgba(17, 24, 39, 0.22);
+}
+
+.gsap-woo-u-floor {
+	position: absolute;
+	left: 24%;
+	right: 24%;
+	bottom: 0;
+	height: 14%;
+	background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, rgba(241, 245, 249, 0.9) 100%);
+}
+
+/* 3D Stage holding the product frames */
+.gsap-woo-u-stage {
+	position: absolute !important;
+	inset: 0 !important;
+	display: block !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	transform-style: preserve-3d !important;
+	list-style: none !important;
+}
+
+.gsap-woo-u-stage::before,
+.gsap-woo-u-stage::after {
+	display: none !important;
+	content: none !important;
+}
+
+.gsap-woo-u-room .gsap-woo-u-stage > .product,
+.gsap-woo-u-room .gsap-woo-u-stage > .e-loop-item,
+.gsap-woo-u-room .gsap-woo-u-stage > .wc-block-grid__product,
+.gsap-woo-u-room .gsap-woo-u-stage > .gsap-woo-card,
+.gsap-woo-u-room .gsap-woo-u-stage > .rg3d-frame {
+	position: absolute !important;
+	left: 50% !important;
+	top: 49% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none !important;
+	clear: none !important;
+	display: flex !important;
+	flex-direction: column !important;
+	background: #ffffff;
+	border: 5px solid #ffffff;
+	border-radius: 6px;
+	box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.1);
+	backface-visibility: hidden;
+	transform-style: preserve-3d;
+	overflow: hidden !important;
+	will-change: transform, width, height, opacity;
+}
+
+.gsap-woo-u-stage .rg3d-frame-link,
+.gsap-woo-u-stage > .product > a,
+.gsap-woo-u-stage > .gsap-woo-card > .gsap-woo-card-thumb {
+	display: flex !important;
+	flex-direction: column !important;
+	flex: 1 1 auto !important;
+	min-height: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	text-decoration: none;
+	color: #111827;
+	overflow: hidden;
+}
+
+.gsap-woo-u-stage .rg3d-frame-media {
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	overflow: hidden;
+	background: #f1f5f9;
+}
+
+.gsap-woo-u-stage img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	display: block !important;
+	margin: 0 !important;
+}
+
+.gsap-woo-u-stage .rg3d-frame-caption {
+	flex: 0 0 auto;
+	padding: 5px 8px;
+	background: #ffffff;
+	border-top: 1px solid #f1f5f9;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	text-align: center;
+}
+
+.gsap-woo-u-stage .rg3d-frame-title {
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.gsap-woo-u-stage .rg3d-frame-price {
+	font-size: 11px;
+	font-weight: 700;
+	color: #059669;
+}
+
+.gsap-woo-u-stage > .product .woocommerce-loop-product__title,
+.gsap-woo-u-stage > .product .price {
+	padding: 2px 6px !important;
+	margin: 0 !important;
+	font-size: 12px !important;
+	line-height: 1.25 !important;
+	text-align: center;
+}
+
+.gsap-woo-u-stage > .product .button,
+.gsap-woo-u-stage > .gsap-woo-card .gsap-woo-card-btn {
+	padding: 5px 8px !important;
+	font-size: 11px !important;
+	margin: 4px 6px 6px !important;
+}
+
+.gsap-woo-u-nav {
+	position: absolute;
+	left: 50%;
+	bottom: 14px;
+	transform: translateX(-50%) translateZ(160px);
+	z-index: 40;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: rgba(14, 23, 38, 0.84);
+	backdrop-filter: blur(8px);
+	color: #ffffff;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+
+.gsap-woo-u-nav button {
+	appearance: none;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	background: rgba(255, 255, 255, 0.14);
+	color: #ffffff;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1;
+}
+
+.gsap-woo-u-nav button:hover {
+	background: rgba(255, 255, 255, 0.28);
+}
+
+.gsap-woo-empty {
+	padding: 20px;
+	border: 1px dashed #cbd5e1;
+	border-radius: 8px;
+	text-align: center;
+	color: #475569;
+}
+
+@media (max-width: 959px) {
+	.gsap-woo-u-room {
+		height: 440px !important;
+	}
+}
+
+@media (max-width: 599px) {
+	.gsap-woo-u-room {
+		height: 360px !important;
+		min-height: 310px;
+	}
+}
+
+/* Dedicated Elementor GSAP Woo Product Grid Widget */
+.gsap-woo-widget-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.gsap-woo-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 12px;
+	overflow: hidden;
+	background: #ffffff;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.gsap-woo-card-thumb {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 1 / 1;
+	background: #f5f6f8;
+}
+
+.gsap-woo-card-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.gsap-woo-sale-badge {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 2;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #0e1726;
+	color: #0ae448;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.gsap-woo-card-body {
+	padding: 14px 16px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+}
+
+.gsap-woo-card-title {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.35;
+}
+
+.gsap-woo-card-title a {
+	text-decoration: none;
+	color: inherit;
+}
+
+.gsap-woo-card-price {
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.gsap-woo-card-btn {
+	margin-top: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 14px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 600;
+	transition: opacity 0.2s ease;
+}
+
+.gsap-woo-card-btn:hover {
+	opacity: 0.9;
+}
+
+/* Keep product thumbnail zoom cleanly clipped inside its image frame */
+body.gsap-woo-hover-active .woocommerce ul.products li.product a img,
+body.gsap-woo-hover-active .elementor-widget-woocommerce-products .product a img,
+body.gsap-woo-hover-active .elementor-loop-container .e-loop-item img {
+	transform-origin: center center;
+}
+
+body.gsap-woo-hover-active .woocommerce ul.products li.product .woocommerce-loop-product__link,
+body.gsap-woo-hover-active .woocommerce ul.products li.product a.woocommerce-LoopProduct-link,
+body.gsap-woo-hover-active .elementor-widget-woocommerce-products .product a,
+body.gsap-woo-hover-active .elementor-loop-container .e-loop-item .elementor-widget-theme-post-featured-image,
+body.gsap-woo-hover-active .elementor-loop-container .e-loop-item .elementor-widget-woocommerce-product-images {
+	overflow: hidden;
+}
+
+/* Respect reduced motion preferences at CSS level as well */
+@media (prefers-reduced-motion: reduce) {
+	[data-gsap-anim] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
